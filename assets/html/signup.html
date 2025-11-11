@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/assets/css/signup.css">
+   <link rel="icon" href="/assets/img/ChatGPT_Image_Nov_11__2025__09_24_07_AM-removebg-preview (1).png">
+  <title>Sign Up | Sellit.Inc</title>
+
+  <style>
+    
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo">
+      <img src="/assets/img/ChatGPT_Image_Nov_11__2025__09_24_07_AM-removebg-preview (1).png" alt="Sellit.Inc Logo">
+      <h1>Sellit.Inc</h1>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+
+    <ul id="nav-links">
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/assets/html/view product.html">Add Product</a></li>
+      <li><a href="/assets/html/login.html">Login</a></li>
+      <li><a href="/assets/html/signup.html" style="color:#0ea5e9;">Sign Up</a></li>
+   <li><a href="/assets/html/about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== SIGNUP FORM ===== -->
+  <section class="signup-container">
+    <div class="signup-box">
+      <h2>Create Your Account</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <div class="social-signup">
+        <button class="google-btn" onclick="window.open('https://accounts.google.com/signup', '_blank')">
+          <img src="https://www.svgrepo.com/show/355037/google.svg" alt="" width="18"> Sign up with Google
+        </button>
+        <button class="facebook-btn" onclick="window.open('https://www.facebook.com/r.php', '_blank')">
+          <img src="https://www.svgrepo.com/show/303132/facebook.svg" alt="" width="18"> Sign up with Facebook
+        </button>
+        <button class="twitter-btn" onclick="window.open('https://twitter.com/i/flow/signup', '_blank')">
+          <img src="https://www.svgrepo.com/show/303161/twitter-3-logo.svg" alt="" width="18"> Sign up with Twitter
+        </button>
+      </div>
+          <!-- TERMS AND AGREEMENT LINK -->
+      <div class="terms">
+        By signing up, you agree to our 
+        <a href="/assets/html/agreement.html" target="_blank">Terms and Agreement</a>.
+      </div>
+
+      <div class="divider">or</div>
+
+
+      <div class="login-link">
+        Already have an account? <a href="/assets/html/login.html">Login here</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Sellit.Inc — All Rights Reserved.
+  </footer>
+
+  <!-- ===== JS FOR MENU ===== -->
+ <script src="/assets/js/signup.js"></script>
+</body>
+</html>

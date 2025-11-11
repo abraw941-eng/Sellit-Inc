@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sellit.Inc | Buy & Sell Easily</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo { display: flex; align-items: center; gap: 10px; }
+    nav .logo img { width: 45px; height: 45px; border-radius: 10px; object-fit: cover; }
+    nav .logo h1 { font-size: 1.3rem; color: #0ea5e9; font-weight: 700; }
+
+    nav ul { display: flex; gap: 20px; list-style: none; transition: 0.3s; }
+    nav ul li a { text-decoration: none; color: #1e293b; font-weight: 600; }
+    nav ul li a:hover { color: #0ea5e9; }
+
+    .menu-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+    .menu-toggle span { width: 25px; height: 3px; background: #1e293b; border-radius: 2px; }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 40px;
+      background: linear-gradient(135deg, #0ea5e9, #1e293b);
+      color: #fff;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 25px;
+      font-size: 1.05rem;
+    }
+
+    .hero a {
+      background: #fff;
+      color: #0ea5e9;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .hero a:hover {
+      background: #0ea5e9;
+      color: #fff;
+    }
+
+    /* ===== PRODUCTS ===== */
+    .product-grid {
+      width: 90%;
+      margin: 40px auto 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-info h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0f172a; }
+    .product-info p { font-size: 0.9rem; margin-bottom: 6px; color: #334155; }
+    .product-info span { font-weight: 600; color: #0ea5e9; }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      margin-top: auto;
+      padding: 20px 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        width: 200px;
+        text-align: right;
+        padding: 15px;
+        border-radius: 0 0 10px 10px;
+        display: none;
+      }
+      nav ul.active { display: flex; }
+      .menu-toggle { display: flex; }
+      .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .menu-toggle.active span:nth-child(2) { opacity: 0; }
+      .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="Sellit.Inc Logo">
+      <h1>Sellit.Inc</h1>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+
+    <ul id="nav-links">
+      <li><a href="index.html" style="color:#0ea5e9;">Home</a></li>
+      <li><a href="add-product.html">Add Product</a></li>
+      <li><a href="view-products.html">View Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <h1>Welcome to Sellit.Inc</h1>
+    <p>
+      Your trusted platform to buy and sell products with ease.  
+      Connect with real sellers, explore amazing deals, and start your online marketplace journey today.
+    </p>
+    <a href="add-product.html">Sell Now</a>
+  </section>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <section class="product-grid" id="productGrid">
+    <!-- Products will appear here -->
+  </section>
+
+  <footer>© 2025 Sellit.Inc — All Rights Reserved.</footer>
+
+  <script>
+    // Mobile Navbar Toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      menuToggle.classList.toggle("active");
+    });
+
+    // Load Products from localStorage
+    const productGrid = document.getElementById("productGrid");
+    function loadProducts() {
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      productGrid.innerHTML = "";
+
+      if (products.length === 0) {
+        productGrid.innerHTML = `<p style="text-align:center;color:#64748b;">No products yet. <a href='add-product.html' style='color:#0ea5e9;'>Add one now!</a></p>`;
+        return;
+      }
+
+      products.forEach(p => {
+        const div = document.createElement("div");
+        div.classList.add("product-card");
+        div.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <p><span>₦${p.price}</span> — ${p.category}</p>
+          </div>
+        `;
+        productGrid.appendChild(div);
+      });
+    }
+
+    window.onload = loadProducts;
+  </script>
+</body>
+</html>

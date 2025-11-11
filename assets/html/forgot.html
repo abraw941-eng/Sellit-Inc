@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  Forgot Password / "Forgot Page"
+  Single-file HTML + CSS + JS example that's ready to drop into a project.
+
+  Features:
+  - Accessible form with ARIA labels
+  - Client-side email validation
+  - Async POST to /api/forgot-password (example)
+  - Loading / success / error states
+  - Responsive design
+  - Clear comments for customization
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/assets/css/forgot.css">
+  <link rel="icon" href="/assets/img/ChatGPT_Image_Nov_11__2025__09_24_07_AM-removebg-preview (1).png">
+  <title>Forgot Password</title>
+ 
+</head>
+<body>
+  <main class="container" aria-labelledby="title">
+    <section class="hero" aria-hidden="false">
+      <div class="logo">
+        <div class="mark" aria-hidden="true">🔒</div>
+        <div>
+          <div style="font-weight:700">Sellit.Inc</div>
+          <div style="font-size:13px;color:var(--muted)">Security focused • Support available</div>
+        </div>
+      </div>
+
+      <div>
+        <h1 id="title">Forgot your password?</h1>
+        <p class="lead">Enter the email address associated with your account. We'll send a secure link that lets you choose a new password. The link will expire for security reasons.</p>
+      </div>
+
+      <div class="muted small">If you don't receive an email, check spam or contact support at <a href="sellitInc9@gmail.com">sellitInc9@gmail.com</a>.</div>
+    </section>
+
+    <aside class="card" aria-label="Forgot password form">
+      <form id="forgotForm" novalidate>
+        <div>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-required="true" aria-describedby="emailHelp" />
+          <div id="emailHelp" class="muted small">We'll only use this to send password reset instructions.</div>
+        </div>
+
+        <div class="row" style="justify-content:space-between;margin-top:8px">
+          <div style="display:flex;gap:8px">
+            <button type="submit" class="btn" id="submitBtn">Send reset link</button>
+            <button type="button" class="ghost btn" id="cancelBtn">Cancel</button>
+          </div>
+          <div class="muted small">Need help? <a href="https://wa.me/2348028394767">Contact</a></div>
+        </div>
+
+        <div id="feedback" aria-live="polite" style="margin-top:12px"></div>
+      </form>
+    </aside>
+  </main>
+<script src="/assets/js/forgot.js"></script>
+</body>
+</html>
